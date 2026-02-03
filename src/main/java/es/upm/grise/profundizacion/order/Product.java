@@ -18,5 +18,22 @@ public class Product {
 		return id;
 		
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null || getClass() != obj.getClass()) {
+			return false;
+		}
+		Product other = (Product) obj;
+		return id == other.id;
+	}
+	
+	@Override
+	public int hashCode() {
+		return Long.hashCode(id);
+	}
 
 }
