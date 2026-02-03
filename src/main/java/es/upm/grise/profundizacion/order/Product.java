@@ -7,6 +7,11 @@ public class Product {
 	
 	long id;
 	
+	//constructor
+	public Product(String name) {
+		
+	}
+	
 	void setId(long id) {
 		
 		this.id = id;
