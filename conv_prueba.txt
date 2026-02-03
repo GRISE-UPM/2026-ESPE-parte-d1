@@ -1,0 +1,111 @@
+conv_prueba
+
+///////////////////////////
+   PROMT QUE SE LE ENVIO A LA LLM
+///////////////////////////
+
+Necesito confeccionar pruebas unitarias en JUnit a partir de una especificación académica.
+
+Contexto:
+- El proyecto ya contiene el código de producción necesario.
+- NO debo modificar ni implementar código de producción.
+- El objetivo es validar el comportamiento descrito en la especificación adjunta.
+
+Instrucciones:
+1. Analiza cuidadosamente la especificación.
+2. Identifica las clases y métodos que deben probarse.
+3. Diseña pruebas unitarias con JUnit .
+4. Cubre casos normales, casos límite y casos de error.
+5. Usa nombres de métodos de prueba claros y descriptivos.
+6. Coloca las pruebas en el directorio correcto del proyecto (/src/test/java).
+7. No añadas dependencias nuevas ni cambies la estructura del proyecto.
+
+Antes de generar el código:
+- Explícame qué clases vas a probar
+- Qué comportamientos va a validar cada prueba
+
+Después, genera el código completo de las pruebas unitarias.
+
+/////Especificación de la clase Order ////
+
+Arquitectura del sistema
+La  clase Order contiene los artículos comprados por un cliente de un portal de compras.
+ 
+Figura 1. Diagrama de clases
+
+La arquitectura del sistema de software se muestra en Figura 1. El portal de compras vende una amplia gama de productos. Cuando un cliente quiere hacer una compra, se crea una nueva order. Dicha instanciación la realiza una clase controladora que no se muestra en el diagrama. 
+Cada vez que un cliente selecciona un product, se crea un nuevo item  y la clase controladora añade el item a la order.  El portal de compras contiene productos de diferentes proveedores, y cada proveedor puede asignar un precio distinto para un product. 
+
+ 
+Implementación requerida de la clase Order 
+
+La  clase Order toma los siguientes valores durante la instanciación:
+c	La lista de items deberá estar vacía, pero no nula.
+
+Se deben implementar los siguientes métodos de la clase Order: 
+
+•	void addItem(Item item)
+Este método añade un item a la order
+c	El item se añade a la lista de items. 
+c	El price del item deberá ser mayor o igual a cero. De lo contrario, se lanzará una IncorrectItemException.
+c	La quantity del item será mayor que cero. De lo contrario, se lanzará una IncorrectItemException.
+c	Si el product ya existe en la lista de items, el nuevo item no se añade, sino que se incrementa la quantity del  item existente en la lista de items.
+c	Si el product ya existe en la lista de items, pero el price varía, el nuevo item se añade a la lista de items (imagine, por ejemplo, el product vendido por dos proveedores diferentes con precios distintos).
+
+
+
+///////////////////////////
+   RESPUESTA DE LA LLM
+///////////////////////////
+
+Voy a analizar el código de producción existente y la especificación para diseñar las pruebas unitarias.
+
+Perfecto. Ahora voy a ver el resto de la clase Order para entender completamente su implementación:
+
+Read Order.java, lines 45 to 70
+
+Excelente. Ahora tengo toda la información necesaria. Voy a explicarte qué voy a probar antes de generar el código:
+
+Plan de Pruebas Unitarias para la clase Order
+Clases a probar:
+Order: Clase principal con el método addItem(Item item)
+Comportamientos a validar:
+1. Caso Normal - Agregar un item válido
+Agregar un item con price >= 0 y quantity > 0
+Validar que el item se añade correctamente a la lista
+2. Caso Límite - Valores mínimos válidos
+Price = 0 (mínimo válido)
+Quantity = 1 (mínimo válido)
+Validar que se acepta correctamente
+3. Caso Normal - Múltiples items diferentes
+Agregar varios items con productos distintos
+Validar que todos se almacenan
+4. Caso de Error - Price negativo
+Intentar agregar item con price < 0
+Validar que se lanza IncorrectItemException
+5. Caso de Error - Quantity cero
+Intentar agregar item con quantity = 0
+Validar que se lanza IncorrectItemException
+6. Caso de Error - Quantity negativa
+Intentar agregar item con quantity < 0
+Validar que se lanza IncorrectItemException
+7. Caso Normal - Mismo producto, mismo price
+Agregar dos items del mismo producto con el mismo price
+Validar que la quantity se incrementa (no se duplica el item)
+8. Caso Normal - Mismo producto, different price
+Agregar dos items del mismo producto con diferente price
+Validar que ambos se almacenan como items separados
+9. Caso Límite - Orden vacía después de instanciación
+Validar que la lista de items está vacía pero no nula
+10. Caso Límite - Múltiples increments del mismo item
+Agregar el mismo producto (mismo price) tres veces
+Validar que la quantity es la suma de todas
+Ahora genero el código completo de las pruebas unitarias:
+
+Edited
+OrderTest.java+236-2
+Ahora voy a compilar y ejecutar las pruebas para verificar que todo funciona correctamente:
+
+cd "c:\Users\User\Desktop\UNIVERSIDAD\ESPE-5TO\INVESTIGACION\U3\EXPERIMENTO 2\2026-ESPE-parte-d1" ; mvn clean test
+Working…
+
