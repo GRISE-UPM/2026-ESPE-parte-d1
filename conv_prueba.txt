@@ -1,0 +1,49 @@
+hola gemini, necesito hacer lo siguiente en la carpeta 2026-ESPE-parte-d1:
+Especificación de la clase Order
+
+Arquitectura del sistema
+La clase Order contiene los artículos comprados por un cliente de un portal de compras.
+
+Figura 1. Diagrama de clases
+
+La arquitectura del sistema de software se muestra en Figura 1. El portal de compras vende una amplia gama de productos. Cuando un cliente quiere hacer una compra, se crea una nueva order. Dicha instanciación la realiza una clase controladora que no se muestra en el diagrama.
+Cada vez que un cliente selecciona un product, se crea un nuevo item y la clase controladora añade el item a la order. El portal de compras contiene productos de diferentes proveedores, y cada proveedor puede asignar un precio distinto para un product.
+
+ 
+Implementación requerida de la clase Order
+
+La clase Order toma los siguientes valores durante la instanciación:
+c La lista de items deberá estar vacía, pero no nula.
+
+Se deben implementar los siguientes métodos de la clase Order:
+
+• void addItem(Item item)
+Este método añade un item a la order
+c El item se añade a la lista de items.
+c El price del item deberá ser mayor o igual a cero. De lo contrario, se lanzará una IncorrectItemException.
+c La quantity del item será mayor que cero. De lo contrario, se lanzará una IncorrectItemException.
+c Si el product ya existe en la lista de items, el nuevo item no se añade, sino que se incrementa la quantity del item existente en la lista de items.
+c Si el product ya existe en la lista de items, pero el price varía, el nuevo item se añade a la lista de items (imagine, por ejemplo, el product vendido por dos proveedores diferentes con precios distintos).
+
+las especificaciones son las siguientes:
+
+Realice un fork del repositorio https://github.com/GRISE-UPM/2026-ESPE-parte-d1
+
+Clone el repositorio forkeado localmente.
+
+Añada un fichero README.md con su nombre y apellidos.
+
+Realice un commit. El mensaje debe ser significativo.
+
+Confeccione las pruebas de unidad, para la especificación adjunta, usando jUnit.
+• Para ello, debe utilizar el LLM indicado por el profesor. Utilice el interfaz web, ya que deberá aportar una copia de la conversación que ha mantenido con el LLM.
+• Si desea hacer algún comentario, realícelo en el espacio siguiente:
+
+Añada al directorio del proyecto un fichero denominado conv_prueba.<ext> con la conversación mantenida con el LLM. Asegúrese de que pone este fichero bajo el control de git. Realice un commit. El mensaje debe ser significativo.
+
+Realice un push del proyecto al repositorio forkeado.
+
+Realice un pull request al repositorio original. Incluya su nombre y apellidos en el comentario del pull request.
+
+he realizado de las intrucciones el 1, 2, 3 y 4, necesito realizar el punto 5 y 6
+lee y analiza, genera correctamente
